@@ -7,7 +7,7 @@
 CXX      ?= g++
 CXXFLAGS ?= -O2 -march=native -std=c++17 -Wall -Wextra
 
-PROGRAMAS = test_validacion referencia intervalos
+PROGRAMAS = test_validacion referencia intervalos comparar_dias perfil_dias
 
 all: $(PROGRAMAS)
 
@@ -18,6 +18,12 @@ referencia: referencia.cpp sketch.hpp cache.hpp registro.hpp
 	$(CXX) $(CXXFLAGS) -o $@ $<
 
 intervalos: intervalos.cpp sketch.hpp cache.hpp registro.hpp exacta.hpp args.hpp
+	$(CXX) $(CXXFLAGS) -o $@ $<
+
+comparar_dias: comparar_dias.cpp sketch.hpp cache.hpp registro.hpp exacta.hpp args.hpp
+	$(CXX) $(CXXFLAGS) -o $@ $<
+
+perfil_dias: perfil_dias.cpp sketch.hpp cache.hpp registro.hpp exacta.hpp args.hpp
 	$(CXX) $(CXXFLAGS) -o $@ $<
 
 ../herramientas/pcap2bin: ../herramientas/pcap2bin.cpp

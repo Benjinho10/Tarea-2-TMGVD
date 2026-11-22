@@ -16,6 +16,8 @@ cd "$(dirname "$0")"
 TRAZAS="${TRAZAS:-trazas}"
 HILOS="${HILOS:-$(nproc)}"
 RES=resultados
+# Python para analisis/: usa el entorno virtual .venv si existe (ver README.md).
+if [[ -x .venv/bin/python3 ]]; then PY=.venv/bin/python3; else PY=python3; fi
 SEMILLAS="1 2 3 4 5"          # semillas sigma de la Actividad 2.1
 D26="$TRAZAS/20180126.bin"
 
@@ -72,8 +74,67 @@ echo "-- sin caché (primer intervalo)"
     --B 0 --max-intervalos 1 --resumen "$RES/phi_B0.resumen" 2> /dev/null
 grep -H -E "^(phi_B|throughput_pps)" "$RES"/phi_B*.resumen
 
-# ------------------------------------------------ pendiente (próximos pasos)
-# Act. 2.2 (días 25 vs 26, semillas distintas, contraste con el día 30) y los
-# scripts de analisis/ que generan tablas y figuras.
+# ---------------------------------------- Actividad 2.2: comparación entre días
+# T = 60 s. Con la semilla 1 en ambos días se compara el intervalo q de un día
+# con el q del otro y las trazas completas (suma de sketches); --semilla-b 101
+# repite lo mismo con otra semilla para el segundo día. Estas dos corridas
+# usan la referencia exacta y listan las 20 IPs que más aportan a L.
+D25="$TRAZAS/20180125.bin"
+D30="$TRAZAS/20180130.bin"
+echo "== Act. 2.2: días 25 vs 26 y 26 vs 30 (semilla 1, y 101 para el segundo día)"
+comparar() {   # $1 = traza a, $2 = traza b, $3 = nombre
+    ./codigos/comparar_dias --a "$1" --b "$2" --T 60 --k 512 --B 4096 \
+        --semilla 1 --semilla-b 101 --top 20 \
+        --salida "$RES/act22_$3.csv" --resumen "$RES/act22_$3.resumen" \
+        --salida-top "$RES/act22_$3_top.csv" --detalle-top "$RES/act22_$3_detalle.csv" \
+        2> "$RES/act22_$3.log"
+    echo "   listo: $3"
+}
+comparar "$D25" "$D26" 25_26 &
+comparar "$D26" "$D30" 26_30 &
+wait
+
+# Semillas 2 a 5 para 25 vs 26, sin referencia exacta (las cifras exactas ya
+# están en act22_25_26.csv): sirven para ver la variabilidad de L^ entre días.
+echo "== Act. 2.2: días 25 vs 26 con semillas 2 a 5"
+comparar_semilla() {   # $1 = semilla
+    ./codigos/comparar_dias --a "$D25" --b "$D26" --T 60 --k 512 --B 4096 \
+        --semilla "$1" --sin-exacta \
+        --salida "$RES/act22_25_26_s$1.csv" 2> "$RES/act22_25_26_s$1.log"
+    echo "   listo: semilla $1"
+}
+export -f comparar_semilla
+export D25
+printf '%s\n' 2 3 4 5 | xargs -P "$HILOS" -n 1 bash -c 'comparar_semilla "$@"' _
+
+# Contraste sin IPs. MAWI anonimiza las IP con un mapeo distinto cada día, así
+# que entre días casi no hay IPs comunes. perfil_dias compara los días con la
+# clave (protocolo, puerto de servicio), que no se anonimiza: sketch y
+# referencia exacta por intervalo y para las trazas completas (5 semillas),
+# claves que más aportan a L, claves principales de cada día y reparto de los
+# paquetes según cuántas veces aparece su IP de destino en el intervalo.
+echo "== Act. 2.2: perfil por protocolo y puerto (25 vs 26 y 26 vs 30)"
+perfil() {   # $1 = traza a, $2 = traza b, $3 = nombre
+    ./codigos/perfil_dias --a "$1" --b "$2" --T 60 --semillas 1,2,3,4,5 --top 20 \
+        --salida "$RES/perfil_$3.csv" --salida-claves "$RES/perfil_$3_claves.csv" \
+        --salida-perfil "$RES/perfil_$3_principales.csv" \
+        --salida-frecuencias "$RES/perfil_$3_frecuencias.csv" 2> "$RES/perfil_$3.log"
+    echo "   listo: $3"
+}
+perfil "$D25" "$D26" 25_26 &
+perfil "$D26" "$D30" 26_30 &
+wait
+
+# Detalle de los servicios UDP que aparecen el día 30 (sentido, orígenes y
+# destinos distintos, tamaño). Lee las trazas directamente.
+echo "== Act. 2.2: servicios UDP de los días 26 y 30"
+"$PY" analisis/servicios_dia30.py --trazas "$TRAZAS" --dias 26,30 \
+    --puertos 53,50437,19053 --salida "$RES/servicios_udp.csv"
+
+# ------------------------------------------------ tablas y figuras del informe
+# Lee resultados/ y escribe informe/tablas/*.tex, informe/figuras/*.pdf y
+# resultados/resumen_analisis.md (cifras clave en texto).
+echo "== Tablas y figuras"
+"$PY" analisis/analizar.py --resultados "$RES" --informe informe
 
 echo "== Listo. Resultados en $RES/"

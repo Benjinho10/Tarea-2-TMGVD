@@ -15,3 +15,17 @@ resultados/
 
 # Ejecutables nuevos
 intervalos
+comparar_dias
+perfil_dias
+
+# Python: entorno virtual y cachés
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Tablas y figuras generadas por reproducir.sh (el informe se escribe en Overleaf)
+informe/
+
+# Log de reproducir.sh
+log.txt

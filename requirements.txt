@@ -1,0 +1,5 @@
+# Dependencias de Python para analisis/ (tablas y figuras del informe).
+# Instalar en un entorno virtual:  pip install -r requirements.txt
+numpy>=1.22
+pandas>=1.5
+matplotlib>=3.6
