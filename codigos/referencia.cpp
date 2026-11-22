@@ -131,11 +131,6 @@ int main(int argc, char** argv) {
             t_ultimo = rec.ts_us;
             total_paquetes++;
 
-            // Proteccion anti-bucle infinito por saltos extraños de timestamp (> 1 hora en un solo salto)
-            if (rec.ts_us > t0 + (q + 3600) * T_us) {
-                t0 = rec.ts_us - q * T_us; 
-            }
-
             while (rec.ts_us > t0 + q * T_us) {
                 max_ips_distintas = std::max(max_ips_distintas, tabla_actual.size());
 
@@ -202,8 +197,8 @@ int main(int argc, char** argv) {
     std::fprintf(stderr, "  Paquetes totales leidos  = %llu\n", (unsigned long long)total_paquetes);
     std::fprintf(stderr, "  Duracion D (s)           = %.6f s\n", D_seg);
     std::fprintf(stderr, "  Intervalo T (s)          = %llu s\n", (unsigned long long)T_seg);
-    std::fprintf(stderr, "  Q = ceil(D / T)          = %llu intervalos[cite: 8]\n", (unsigned long long)Q_teorico);
-    std::fprintf(stderr, "  Comparaciones emitidas   = %llu (Esperado Q - 2 = %llu)[cite: 8]\n",
+    std::fprintf(stderr, "  Q = ceil(D / T)          = %llu intervalos\n", (unsigned long long)Q_teorico);
+    std::fprintf(stderr, "  Comparaciones emitidas   = %llu (Esperado Q - 2 = %llu)\n",
                 (unsigned long long)comparaciones_emitidas,
                 (unsigned long long)(Q_teorico >= 2 ? Q_teorico - 2 : 0));
     std::fprintf(stderr, "  Max IPs distintas en 1 T = %zu\n", max_ips_distintas);

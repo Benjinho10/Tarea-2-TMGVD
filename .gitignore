@@ -8,3 +8,10 @@ pcap2bin
 referencia
 test_validacion
 *.exe
+
+# Trazas y resultados generados (reproducir.sh)
+trazas/
+resultados/
+
+# Ejecutables nuevos
+intervalos
