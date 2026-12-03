@@ -12,7 +12,7 @@ experimentos sobre trazas MAWI.
 codigos/        código C++ y Makefile
 herramientas/   pcap2bin.cpp (conversor de la Tarea 1)
 analisis/       scripts de Python para tablas y figuras
-informe/        tablas/ y figuras/ generadas por reproducir.sh (no se suben)
+informe/        tablas/ y figuras/ generadas por reproducir.sh (incluidas en el repositorio)
 trazas/         trazas convertidas a .bin (no se suben al repositorio)
 resultados/     CSV y resúmenes generados por reproducir.sh (incluidos en el repositorio)
 reproducir.sh   corre todos los experimentos
@@ -124,8 +124,8 @@ Salidas en `resultados/`:
 | `servicios_udp.csv` | Detalle de los servicios UDP 53, 50437 y 19053 en los días 26 y 30. |
 | `resumen_analisis.md` | Cifras clave de todas las actividades, en texto. |
 
-Tablas y figuras en `informe/` (se generan con `reproducir.sh` y no se suben al
-repositorio; el informe se escribe aparte y usa estos archivos):
+Tablas y figuras en `informe/` (se generan con `reproducir.sh`; el informe se
+escribe aparte y usa estos archivos):
 
 | Archivo | Contenido |
 |---|---|
