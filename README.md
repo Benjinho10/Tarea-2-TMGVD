@@ -14,7 +14,7 @@ herramientas/   pcap2bin.cpp (conversor de la Tarea 1)
 analisis/       scripts de Python para tablas y figuras
 informe/        tablas/ y figuras/ generadas por reproducir.sh (no se suben)
 trazas/         trazas convertidas a .bin (no se suben al repositorio)
-resultados/     CSV y resúmenes generados por reproducir.sh (no se suben)
+resultados/     CSV y resúmenes generados por reproducir.sh (incluidos en el repositorio)
 reproducir.sh   corre todos los experimentos
 ```
 
@@ -23,7 +23,8 @@ reproducir.sh   corre todos los experimentos
 - `g++` con soporte de C++17 (GCC 9 o superior), en Linux.
 - `make`, `bash`, `xargs` y `gzip`/`zcat`.
 - Python 3.9 o superior con `numpy`, `pandas` y `matplotlib` para `analisis/`
-  (listados en `requirements.txt`). Se recomienda un entorno virtual en `.venv/`;
+  (listados en `requirements.txt`; probado con Python 3.12, numpy 2.5.5,
+  pandas 3.1.1 y matplotlib 3.11.2). Se recomienda un entorno virtual en `.venv/`;
   `reproducir.sh` lo usa automáticamente si existe:
 
   ```bash
@@ -98,8 +99,9 @@ la Actividad 2.1 (T ∈ {10, 30, 60, 120} s × 5 semillas, en paralelo) y las
 mediciones de ϕ_B y throughput para B ∈ {256, 4096, 65536} y sin caché, y la
 Actividad 2.2 (días 25 vs 26 y 26 vs 30, perfil por servicio y servicios UDP
 del día 30), y al final genera tablas y figuras. Tiempo aproximado: ~1 h en un
-PC de 16 hilos (ajustable con `HILOS=n`). Si `resultados/` ya está completo,
-las tablas y figuras se regeneran solas con `python3 analisis/analizar.py`.
+PC de 16 hilos (ajustable con `HILOS=n`). `resultados/` ya viene con los
+resultados de la corrida completa, así que las tablas y figuras se pueden
+regenerar sin las trazas con `python3 analisis/analizar.py`.
 
 Salidas en `resultados/`:
 

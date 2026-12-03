@@ -1,0 +1,28 @@
+Procesando trazas/20180126.bin (T=10s, B=4096)...
+
+=========================================================
+  VALIDACION DE CACHE (q=2, T=10s, k=512, B=4096)
+=========================================================
+  L_exacto (referencia)    = 910799
+  L_hat (con cache B=4096) = 960999.582889616024
+  L_hat (sin cache)        = 960999.582888166653
+  Diferencia relativa      = 1.508191e-12
+  Fraccion llamadas phi_B  = 0.2074
+
+  -> 13 M paquetes procesados...
+  -> 26 M paquetes procesados...
+  -> 39 M paquetes procesados...
+  -> 52 M paquetes procesados...
+  -> 65 M paquetes procesados...
+  -> 78 M paquetes procesados...
+  -> 91 M paquetes procesados...
+
+=========================================================
+  REFERENCIA EXACTA: RESUMEN DE TRAZA (trazas/20180126.bin)
+=========================================================
+  Paquetes totales leidos  = 102202137
+  Duracion D (s)           = 899.927250 s
+  Intervalo T (s)          = 10 s
+  Q = ceil(D / T)          = 90 intervalos
+  Comparaciones emitidas   = 88 (Esperado Q - 2 = 88)
+  Max IPs distintas en 1 T = 264303

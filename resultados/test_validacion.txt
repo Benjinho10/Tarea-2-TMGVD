@@ -1,0 +1,20 @@
+=========================================================
+  ACTIVIDAD 1.2: VERIFICACION DE PESOS Y SKETCH
+=========================================================
+
+[1] Valores de referencia (Pag. 7):
+  MEZCLAR(0) = 0xE220A8397B1DCDAF
+  ENTRADA(42, 1, 192.168.0.1) = -0.889927650
+  ENTRADA(42, 2, 192.168.0.1) = -2.088573016
+  ENTRADA(42, 3, 192.168.0.1) = -26.926917514
+
+[2] Comprobacion de determinismo en ENTRADA(sigma, j, i):
+  Resultado sobre 1,000 tuplas repetidas: OK (100% determinista)
+
+[3] Mediana de |C_ji| sobre 1,000,000 de entradas:
+  mediana(|C_ji|) en 10^6 entradas = 1.002191 (Esperado: ~1.000000, error = 0.002191)
+
+[4] Estimacion para 1 sola IP con cuenta c = 10,000 vs Sketch vacio:
+  k =  32 -> L_estimado =   15304.07 (Real = 10000, Error rel = 53.04%)
+  k = 128 -> L_estimado =   12085.33 (Real = 10000, Error rel = 20.85%)
+  k = 512 -> L_estimado =   10747.60 (Real = 10000, Error rel = 7.48%)
